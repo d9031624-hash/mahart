@@ -4,140 +4,206 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دفترچه راهنما و آزمون مهارت‌های ارتباطی</title>
+
 <style>
-body {
+body{
   font-family: Tahoma, sans-serif;
   background: linear-gradient(135deg,#74ebd5,#ACB6E5);
-  padding: 20px;
-  text-align: right;
+  padding:20px;
+  direction: rtl;
 }
-#container {
-  max-width: 800px;
-  margin: auto;
-  background: white;
-  padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+
+#container{
+  max-width:900px;
+  margin:auto;
+  background:#fff;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 15px 35px rgba(0,0,0,.3);
 }
-.page {display: none; margin-bottom: 20px; font-weight:bold;}
-.page.active {display:block;}
-button {
-  padding: 12px 25px;
-  font-size: 16px;
-  margin: 10px 5px 0 5px;
-  cursor: pointer;
-  border-radius: 8px;
-  border: none;
-  background-color: #007bff;
-  color: white;
-  transition: all 0.3s ease;
-}
-button:hover {background-color: #0056b3; transform: scale(1.05);}
-button:disabled {background-color: gray; cursor: not-allowed;}
-.nav-buttons {display:flex; justify-content:space-between; margin-top:20px;}
-#showGuideBtn {
-  display:inline-block;
-  margin-left:10px;
-  padding:5px 10px;
-  font-size:14px;
-  background: #ff6b6b;
-  color:white;
-  border-radius:5px;
+
+.page{display:none}
+.page.active{display:block}
+
+h1,h2{color:#333}
+
+button{
+  padding:12px 26px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
   cursor:pointer;
-  transition: all 0.3s ease;
+  background:#007bff;
+  color:white;
+  transition:.3s;
 }
-#showGuideBtn:hover {background:#ff3b3b; transform:scale(1.05);}
+
+button:hover{background:#0056b3; transform:scale(1.05)}
+
+.nav-buttons{
+  display:flex;
+  justify-content:space-between;
+  margin-top:25px;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+/* نوار پیشرفت */
+#progressBox{
+  background:#eee;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+#progressBar{
+  height:10px;
+  width:0%;
+  background:#28a745;
+  transition:.5s;
+}
+
+/* تایمر نمایشی */
+#timer{
+  background:#f8f9fa;
+  border:1px dashed #999;
+  padding:10px;
+  border-radius:8px;
+  margin-top:15px;
+  font-weight:bold;
+  text-align:center;
+}
 </style>
 </head>
+
 <body>
 <div id="container">
 
-<!-- خوش آمدید -->
+<div id="progressBox">
+  <div id="progressBar"></div>
+</div>
+
+<!-- خوش آمد -->
 <div id="welcome" class="page">
-  <h1>🎉 خوش آمدید!</h1>
-  <p>این دوره، دوره <strong>مهارت‌های ارتباطی و اطلاعاتی</strong> است. لطفاً قبل از آزمون تمام صفحات دفترچه را مطالعه کنید.</p>
+  <h1>خوش آمدید</h1>
+  <p>
+  این صفحه مربوط به دوره مهارت‌های ارتباطی و اطلاعاتی است.  
+  لطفاً پیش از شروع آزمون، تمام صفحات دفترچه راهنما را با دقت مطالعه نمایید.
+  </p>
+
   <div class="nav-buttons">
     <button onclick="downloadPDF()">دانلود جزوه</button>
-    <button onclick="nextPage()">دفترچه راهنما</button>
+    <button onclick="nextPage()">شروع مطالعه</button>
   </div>
 </div>
 
 <!-- صفحه 1 -->
 <div id="page1" class="page">
-  <h2>📘 صفحه 1: معرفی دوره</h2>
-  <p>جزوه این دوره <strong>۲۹ صفحه</strong> دارد و اطلاعات ضروری برای آزمون را در اختیار شما می‌گذارد. مطالعه جزوه قبل از آزمون الزامی است.</p>
-  <div class="nav-buttons"><button onclick="nextPage()">صفحه بعد</button><button onclick="prevPage()">صفحه قبل</button></div>
+  <h2>معرفی دوره</h2>
+  <p>
+  این جزوه شامل ۲۹ صفحه آموزشی بوده و با هدف ارتقای مهارت‌های ارتباطی تهیه شده است.
+  </p>
+
+  <div class="nav-buttons">
+    <button onclick="prevPage()">قبلی</button>
+    <button onclick="nextPage()">بعدی</button>
+  </div>
 </div>
 
 <!-- صفحه 2 -->
 <div id="page2" class="page">
-  <h2>📗 صفحه 2: نکات آزمون</h2>
+  <h2>نکات مهم آزمون</h2>
   <ul>
-    <li>آدرس ایمیل واقعی خود را وارد کنید تا گواهی پس از کسب حد نصاب ارسال شود.</li>
-    <li>نام و نام خانوادگی واقعی الزامی است.</li>
-    <li>حد نصاب قبولی <strong>۷۰٪</strong> است.</li>
-    <li>آزمون شامل ۲۰ سوال است و زمان پاسخ‌دهی <strong>25 دقیقه</strong>.</li>
-    <li>وضعیت تایمر و صفحه در مرورگر ذخیره می‌شود تا ادامه از همانجا نمایش داده شود.</li>
+    <li>حد نصاب قبولی ۷۰ درصد است.</li>
+    <li>آزمون شامل ۲۰ سؤال تستی است.</li>
+    <li>زمان پیشنهادی پاسخ‌گویی ۲۵ دقیقه است.</li>
+    <li>شرکت در آزمون بدون محدودیت تعداد دفعات امکان‌پذیر است.</li>
   </ul>
-  <div class="nav-buttons"><button onclick="nextPage()">صفحه بعد</button><button onclick="prevPage()">صفحه قبل</button></div>
+
+  <div id="timer">⏱ زمان پیشنهادی: 25 دقیقه</div>
+
+  <div class="nav-buttons">
+    <button onclick="prevPage()">قبلی</button>
+    <button onclick="nextPage()">بعدی</button>
+  </div>
 </div>
 
-<!-- صفحه پیش از آزمون -->
+<!-- هشدار قبل آزمون -->
 <div id="preExamNotice" class="page">
-  <h2>⚠️ توجه قبل از آزمون</h2>
-  <p>اگر آزمون شما قبل پایان تایمر تمام شود ولی همچنان تایمر کار می‌کند، بدین معناست که می‌توانید نتیجه خود را مشاهده کنید. اگر زمان تایمر به پایان رسید، سایت برای همیشه بسته می‌شود.</p>
-  <div class="nav-buttons"><button onclick="nextPage()">صفحه بعد</button><button onclick="prevPage()">صفحه قبل</button></div>
+  <h2>توجه قبل از آزمون</h2>
+  <p>
+  این آزمون به‌منظور سنجش میزان یادگیری طراحی شده و محدودیتی برای شرکت مجدد ندارد.  
+  می‌توانید در هر زمان مجدداً در آزمون شرکت نمایید.
+  </p>
+
+  <div class="nav-buttons">
+    <button onclick="prevPage()">قبلی</button>
+    <button onclick="nextPage()">ادامه</button>
+  </div>
 </div>
 
-<!-- صفحه 3 -->
+<!-- شروع آزمون -->
 <div id="page3" class="page">
-  <h2>📙 آماده‌سازی نهایی</h2>
-  <p>پس از مطالعه دفترچه و هشدار قبل از آزمون، می‌توانید آزمون را شروع کنید.</p>
+  <h2>آماده شروع آزمون</h2>
+  <p>
+  پس از کلیک روی دکمه زیر، آزمون در یک تب جدید باز می‌شود.
+  </p>
+
   <div class="nav-buttons">
     <button onclick="startExam()">شروع آزمون</button>
-    <button onclick="prevPage()">صفحه قبل</button>
+    <button onclick="prevPage()">قبلی</button>
   </div>
 </div>
 
 </div>
 
 <script>
-// صفحات و localStorage
-let currentPage = parseInt(localStorage.getItem('currentPage')) || 0;
 const pages = ['welcome','page1','page2','preExamNotice','page3'];
+let currentPage = parseInt(localStorage.getItem('currentPage')) || 0;
+
 const examLink = "https://docs.google.com/forms/d/e/1FAIpQLSfqwriq0BZPSp93xnD_KffQODvw_R_ABQ9T6pG8pC9ykwUx3Q/viewform?usp=header";
 
-// بارگذاری صفحه فعلی
 function loadPage(){
-  pages.forEach(id=>document.getElementById(id).classList.remove('active'));
+  pages.forEach(p => document.getElementById(p).classList.remove('active'));
   document.getElementById(pages[currentPage]).classList.add('active');
   localStorage.setItem('currentPage', currentPage);
-}
-loadPage();
-
-// حرکت بین صفحات
-function nextPage(){if(currentPage<pages.length-1){currentPage++; loadPage();}}
-function prevPage(){if(currentPage>0){currentPage--; loadPage();}}
-
-// دانلود جزوه
-function downloadPDF(){
-  const link = document.createElement('a');
-  link.href = "https://uploadkon.ir/uploads/eae414_25دوره-مهارت-های-ارتباطی-و-اطلاعاتی.pdf";
-  link.download = "جزوه مهارت‌های ارتباطی.pdf";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  updateProgress();
 }
 
-// شروع آزمون با باز شدن مستقیم فرم گوگل
-function startExam(){
-  if(localStorage.getItem('examDone')==='true'){
-    alert("شما قبلاً آزمون را انجام داده‌اید.");
-    return;
+function nextPage(){
+  if(currentPage < pages.length - 1){
+    currentPage++;
+    loadPage();
   }
-  localStorage.setItem('examDone','true');
-  window.open(examLink,'_blank'); // باز کردن فرم در تب جدید
 }
+
+function prevPage(){
+  if(currentPage > 0){
+    currentPage--;
+    loadPage();
+  }
+}
+
+function updateProgress(){
+  const percent = ((currentPage + 1) / pages.length) * 100;
+  document.getElementById('progressBar').style.width = percent + '%';
+}
+
+function downloadPDF(){
+  const a = document.createElement('a');
+  a.href = "https://uploadkon.ir/uploads/eae414_25دوره-مهارت-های-ارتباطی-و-اطلاعاتی.pdf";
+  a.download = "جزوه مهارت‌های ارتباطی.pdf";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function startExam(){
+  window.open(examLink,'_blank');
+}
+
+loadPage();
 </script>
+
 </body>
 </html>
